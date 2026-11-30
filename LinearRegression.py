@@ -1,3 +1,5 @@
+import numpy as np
+
 class LinearRegression_1D: # use this function when data size is 1Dim and size smaller than 10k
     def __init__(self):
         self.slope, self.constant = 0, 0
@@ -22,6 +24,23 @@ class LinearRegression_1D: # use this function when data size is 1Dim and size s
         return [self.slope*item + self.constant for item in x_predict]
     def weights(self):
         return [self.slope, self.constant]
+
+class LinearRegression_nD: # use this function when data size is 1Dim and size smaller than 10k
+    def __init__(self):
+        a = None
+    def fit(self, x_train, y_train):
+        for i in range(len(x_train)):
+            x_train[i].append(1)
+        X = np.array(x_train)
+        Y = np.array(y_train)
+        X_T = np.transpose(X)
+        self.betas = np.linalg.inv(np.matmul(X_T,X))
+        self.betas = np.matmul(self.betas, np.matmul(X_T, Y))
+    def predict(self, x_predict):
+        return np.matmul(self.betas, x_predict)
+    def weights(self):
+        return self.betas
+
 
 x_train = [1,2,3]
 y_train = [5,8,11] # 3x+2
