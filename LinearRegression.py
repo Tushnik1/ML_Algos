@@ -1,0 +1,31 @@
+class LinearRegression_1D: # use this function when data size is 1Dim and size smaller than 10k
+    def __init__(self):
+        self.slope, self.constant = 0, 0
+    def fit(self, x_train, y_train):
+        if type(x_train) == [float, int] or len(x_train)==1:
+            if len(x_train)==1:
+                x_train = x_train[0]
+                y_train = y_train[0]
+            self.slope = y_train/x_train if x_train != 0 else 1
+        x_mean = sum(x_train)/len(x_train)
+        y_mean = sum(y_train)/len(x_train)
+        for i in range(len(x_train)):
+            a = x_train[i] - x_mean
+            b = y_train[i] - y_mean
+            self.slope += a*b
+            self.constant += a*a
+        self.slope /= self.constant
+        self.constant = y_mean - self.slope*x_mean
+    def predict(self, x_predict):
+        if type(x_predict) == [float, int]:
+            return self.slope*x_predict + self.constant
+        return [self.slope*item + self.constant for item in x_predict]
+    def weights(self):
+        return [self.slope, self.constant]
+
+x_train = [1,2,3]
+y_train = [5,8,11] # 3x+2
+model = LinearRegression_1D()
+model.fit(x_train, y_train)
+print(model.predict([7,9])) # output: [23, 31]
+print(model.weights()) # [3, 2]
