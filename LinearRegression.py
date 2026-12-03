@@ -1,3 +1,4 @@
+import math
 import numpy as np
 
 class LinearRegression_1D: # use this function when data size is 1Dim and size smaller than 10k
@@ -40,6 +41,31 @@ class LinearRegression_nD: # use this function when data size is 1Dim and size s
         return np.matmul(self.betas, x_predict)
     def weights(self):
         return self.betas
+
+class LinearRegression_gradDesc:
+    def __init__(self):
+        self.hello = None
+    def fit(self, x_train, y_train, loss_func, grad_func, batch_size, epochs, lr):
+        X = np.array(x_train)
+        Y = np.array(y_train)
+        n, feature_size = len(X),len(X[0])
+        batches = math.ceil(n/batch_size)
+        self.betas = np.zeros((1,feature_size+1))
+        for epoch in range(epochs):
+            loss = 0.0
+            for batch in range(batches):
+                size = n%batch_size if (batch==(batches-1) and n%batch_size!=0) else batch_size
+                grad = np.zeros((1,feature_size+1))
+                batch_loss = 0.0
+                for idx in range(size):
+                    i = idx+batch_size*batch
+                    X_withBias = np.concatenate([1], X[i])
+                    y_pred = float(np.dot(self.betas, X_withBias))
+                    batch_loss += loss_func(y_pred, Y[i])
+                    grad += grad_func(y_pred, Y[i])*X_withBias
+                self.betas -= lr*grad/size
+                loss += batch_loss/size
+            print(f"Epoch {epoch}, Loss:{loss/batches}")
 
 
 x_train = [1,2,3]
